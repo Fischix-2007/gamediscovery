@@ -11,7 +11,6 @@ const response = await fetch(
 `https://api.rawg.io/api/games/${id}?key=${encodeURIComponent(key)}`
 );
 
-```
 if (!response.ok) {
   return new Response("Spiel nicht gefunden.", { status: 404 });
 }
@@ -43,7 +42,6 @@ const platforms = (game.platforms || [])
   .join(", ");
 
 const html = `<!doctype html>
-```
 
 \<html lang="de">
 \<head>
@@ -84,14 +82,12 @@ Plattformen: ${escapeHTML(platforms || "Unbekannt")}
 
 \</main> \</body> \</html>\`;
 
-```
 return new Response(html, {
   headers: {
     "Content-Type": "text/html; charset=UTF-8",
     "Cache-Control": "public, max-age=900"
   }
 });
-```
 
 } catch {
 return new Response("Das Spiel konnte momentan nicht geladen werden.", {
