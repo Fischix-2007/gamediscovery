@@ -775,47 +775,87 @@ return String(s||"").replace(/[&<>"']/g,c=>({
 
 }
 
+/* GAME CARD */
+
 function card(g){
-  const mainImage = g.background_image || g.background_image_additional || "";
-  const fallbackImage = g.background_image_additional || "";
 
-  const genres = (g.genres || [])
-    .map(x => x.name)
-    .slice(0, 2)
-    .join(" · ");
+const mainImage=g.background_image||g.background_image_additional||"";
+const fallbackImage=g.background_image_additional||"";
+let genres=(g.genres||[])
+.map(x=>x.name)
+.slice(0,2)
+.join(" · ");
 
-  const imageHTML = mainImage
-    ? '<img src="' + esc(mainImage) +
-      '" data-fallback="' + esc(fallbackImage) +
-      '" alt="' + esc(g.name) +
-      '" loading="lazy" decoding="async">'
-    : "";
+return `
+<article class="card" data-id="${g.id}">
 
-  const badge = g.metacritic
-    ? "★ " + g.metacritic
-    : g.rating
-      ? "★ " + Number(g.rating).toFixed(1)
-      : "GAME";
+<div class="cover">
 
-  const rating = g.rating
-    ? "★ " + Number(g.rating).toFixed(1)
-    : "";
+${mainImage?`
+<img
+src="${esc(mainImage)}"
+data-fallback="${esc(fallbackImage)}"
+alt="${esc(g.name)}"
+loading="lazy"
+decoding="async">
+`:""}
 
-  return '<a class="card" href="/games/' + encodeURIComponent(g.id) +
-    '" style="text-decoration:none;color:inherit;display:block">' +
-    '<div class="cover">' +
-    imageHTML +
-    '<span class="badge">' + badge + '</span>' +
-    '</div>' +
-    '<div class="cardbody">' +
-    '<h3>' + esc(g.name) + '</h3>' +
-    '<div class="meta">' +
-    '<span>' + fmtDate(g.released) + '</span>' +
-    '<span class="rating">' + rating + '</span>' +
-    '</div>' +
-    '<div class="genres">' + esc(genres || "Video game") + '</div>' +
-    '</div></a>';
+<span class="badge">
+${g.metacritic?`★ ${g.metacritic}`:
+g.rating?`★ ${Number(g.rating).toFixed(1)}`:"GAME"}
+</span>
+
+</div>
+
+<div class="cardbody">
+
+<h3>${esc(g.name)}</h3>
+
+<div class="meta">
+<span>${fmtDate(g.released)}</span>
+<span class="rating">
+${g.rating?`★ ${Number(g.rating).toFixed(1)}`:""}
+</span>
+</div>
+
+<div class="genres">
+${esc(genres||"Video game")}
+</div>
+
+</div>
+</article>
+`;
+
 }
+
+function show(list,el){
+
+el.innerHTML=list.length?
+list.map(card).join(""):
+`<div class="empty">${tr("empty")}</div>`;
+
+el.querySelectorAll(".card").forEach(c=>{
+c.onclick=()=>openGame(c.dataset.id);
+});
+
+el.querySelectorAll(".cover img").forEach(img=>{
+
+img.onerror=()=>{
+
+const fallback=img.dataset.fallback;
+
+if(fallback&&img.src!==fallback){
+img.src=fallback;
+}else{
+img.remove();
+}
+
+};
+
+});
+
+}
+
 function renderAllCached(){
 
 ["games","upcomingGames","freeGames"].forEach(id=>{
