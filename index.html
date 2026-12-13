@@ -775,58 +775,41 @@ return String(s||"").replace(/[&<>"']/g,c=>({
 
 }
 
-/* GAME CARD */
-
 function card(g){
-
 const mainImage=g.background_image||g.background_image_additional||"";
 const fallbackImage=g.background_image_additional||"";
+
 let genres=(g.genres||[])
 .map(x=>x.name)
 .slice(0,2)
 .join(" · ");
 
-return `
-<article class="card" data-id="${g.id}">
+return `   <a class="card" href="/games/${g.id}" style="text-decoration:none;color:inherit;display:block">     <div class="cover">       ${mainImage?`
+\<img    src="${esc(mainImage)}"    data-fallback="${esc(fallbackImage)}"    alt="${esc(g.name)}"    loading="lazy"    decoding="async">
+`:""}       <span class="badge">       ${g.metacritic?`★ ${g.metacritic}`:       g.rating?`★ ${Number(g.rating).toFixed(1)}\`:"GAME"}
+\</span>
+\</div>
 
-<div class="cover">
-
-${mainImage?`
-<img
-src="${esc(mainImage)}"
-data-fallback="${esc(fallbackImage)}"
-alt="${esc(g.name)}"
-loading="lazy"
-decoding="async">
-`:""}
-
-<span class="badge">
-${g.metacritic?`★ ${g.metacritic}`:
-g.rating?`★ ${Number(g.rating).toFixed(1)}`:"GAME"}
-</span>
-
-</div>
-
+```
 <div class="cardbody">
-
-<h3>${esc(g.name)}</h3>
-
-<div class="meta">
-<span>${fmtDate(g.released)}</span>
-<span class="rating">
-${g.rating?`★ ${Number(g.rating).toFixed(1)}`:""}
-</span>
+  <h3>${esc(g.name)}</h3>
+  <div class="meta">
+    <span>${fmtDate(g.released)}</span>
+    <span class="rating">
+      ${g.rating?`★ ${Number(g.rating).toFixed(1)}`:""}
+    </span>
+  </div>
+  <div class="genres">
+    ${esc(genres||"Video game")}
+  </div>
 </div>
+```
 
-<div class="genres">
-${esc(genres||"Video game")}
-</div>
-
-</div>
-</article>
-`;
-
+&#x20; \</a>
+&#x20; \`;
 }
+/* GAME CARD */
+
 
 function show(list,el){
   el.innerHTML=list.length?
