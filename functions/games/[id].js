@@ -5,7 +5,6 @@ const key = env.RAWG_API_KEY;
 if (!key || !/^\d+$/.test(id)) {
 return new Response("Spiel nicht gefunden.", { status: 404 });
 }
-
 try {
 const response = await fetch(
 `https://api.rawg.io/api/games/${id}?key=${encodeURIComponent(key)}`
