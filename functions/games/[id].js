@@ -18,15 +18,17 @@ if (!response.ok) {
 
 const game = await response.json();
 
-const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
-  "&": "&amp;",
-  "<": "&lt;",
-  ">": "&gt;",
-  '"': "&quot;",
-  "'": "&#39;"
-})[char]);
+const escapeHTML = value =>
+  String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
 
 const title = `${game.name} – Infos, Trailer und Gameplay | GameDiscovery`;
+
 const description = (
   game.description_raw ||
   `Entdecke ${game.name} bei GameDiscovery. Informationen, Bewertungen, Plattformen und mehr.`
@@ -34,6 +36,7 @@ const description = (
 
 const image = game.background_image || "";
 const genres = (game.genres || []).map(x => x.name).join(", ");
+
 const platforms = (game.platforms || [])
   .map(x => x.platform?.name)
   .filter(Boolean)
@@ -75,11 +78,9 @@ Genre: ${escapeHTML(genres || "Unbekannt")}\<br>
 Plattformen: ${escapeHTML(platforms || "Unbekannt")}
 \</div>
 
-\<h2>Über das Spiel\</h2>
-\<p>${escapeHTML(game.description_raw || "Weitere Informationen folgen.")}\</p>
+\<h2>Über das Spiel\</h2> \<p>${escapeHTML(game.description_raw || "Weitere Informationen folgen.")}\</p>
 
-\<p>\<a href="[https://rawg.io/games/${encodeURIComponent(game.slug)](https://rawg.io/games/${encodeURIComponent\(game.slug\))}"
-style="color:#a78bfa" rel="noopener">Weitere Informationen auf RAWG ↗\</a>\</p>
+\<p> \<a href="[https://rawg.io/games/${encodeURIComponent(game.slug)](https://rawg.io/games/${encodeURIComponent\(game.slug\))}" style="color:#a78bfa" rel="noopener"> Weitere Informationen auf RAWG ↗ \</a> \</p>
 
 \</main> \</body> \</html>\`;
 
