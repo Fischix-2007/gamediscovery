@@ -772,9 +772,8 @@ return String(s||"").replace(/[&<>"']/g,c=>({
 
 function card(g){
 
-const mainImage=g.background_image_additional||g.background_image||"";
-const fallbackImage=g.background_image||"";
-
+const mainImage=g.background_image||g.background_image_additional||"";
+const fallbackImage=g.background_image_additional||"";
 let genres=(g.genres||[])
 .map(x=>x.name)
 .slice(0,2)
